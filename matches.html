@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Matches | LaunchReach AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f5f0;
+            color: #493a2e;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #795638;
+            text-decoration: none;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #887d72;
+            margin-bottom: 30px;
+        }
+
+        .match-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #e8e1d8;
+            margin-bottom: 20px;
+        }
+
+        .match-card h2 {
+            margin-bottom: 8px;
+        }
+
+        .industry {
+            color: #887d72;
+            margin-bottom: 15px;
+        }
+
+        .score {
+            font-size: 24px;
+            font-weight: bold;
+            color: #795638;
+            margin-bottom: 12px;
+        }
+
+        .skills {
+            margin-top: 15px;
+        }
+
+        .skill {
+            display: inline-block;
+            background: #eee5da;
+            color: #795638;
+            padding: 8px 13px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 13px;
+        }
+                .website {
+            display: inline-block;
+            margin-top: 18px;
+            color: #795638;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/" class="back">← Back to Dashboard</a>
+
+    <h1>Your Startup Matches</h1>
+
+    <p class="subtitle">
+        Startups ranked according to your resume skills.
+    </p>
+
+    {% for startup in matches %}
+
+    <div class="match-card">
+
+        <h2>{{ startup.company_name }}</h2>
+
+        <p class="industry">
+            {{ startup.industry }} | {{ startup.location }}
+        </p>
+
+        <div class="score">
+            {{ startup.match_score }}% Match
+        </div>
+
+        <p><strong>Matching Skills:</strong></p>
+
+        <div class="skills">
+            {% for skill in startup.matched_skills %}
+                <span class="skill">{{ skill }}</span>
+            {% endfor %}
+        </div>
+
+        <p style="margin-top:15px;">
+            <strong>Required Skills:</strong>
+            {{ startup.required_skills }}
+        </p>
+
+        <a class="website"
+           href="{{ startup.website }}"
+           target="_blank">
+            Visit Company →
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+        No startup matches found. Please upload your resume first.
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

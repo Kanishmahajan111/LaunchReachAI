@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Tracking | LaunchReachAI</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f4ef;
+            margin: 0;
+            padding: 35px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #654b3c;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            color: #765c4c;
+            background: #faf7f3;
+        }
+
+        .status {
+            background: #e8f5e9;
+            color: #287a38;
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #888;
+        }
+
+        a {
+            color: #765c4c;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Email Tracking Dashboard</h1>
+    <p class="subtitle">
+        Monitor your generated and tested outreach emails.
+    </p>
+
+    <div class="card">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Founder</th>
+                    <th>Company</th>
+                    <th>Email Subject</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for record in records %}
+                <tr>
+                    <td>{{ record["founder_name"] }}</td>
+                    <td>{{ record["company_name"] }}</td>
+                    <td>{{ record["email_subject"] }}</td>
+                    <td>
+                        <span class="status">
+                            {{ record["status"] }}
+                        </span>
+                    </td>
+                    <td>{{ record["created_at"] }}</td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="5" class="empty">
+                        No email activity recorded yet.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <br>
+    <a href="/">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

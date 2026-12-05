@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Startups | LaunchReach AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f5f0;
+            color: #493a2e;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #887d72;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        input, select {
+            padding: 14px;
+            border: 1px solid #ddd3c8;
+            border-radius: 8px;
+            background: white;
+            font-size: 15px;
+        }
+
+        input {
+            flex: 1;
+        }
+
+        .startup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .startup-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #e8e1d8;
+        }
+
+        .startup-card h2 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eee5da;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .startup-card p {
+            margin: 10px 0;
+            color: #75695e;
+            font-size: 14px;
+        }
+
+        .startup-card a {
+            display: inline-block;
+            margin-top: 18px;
+            color: #795638;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #795638;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/" class="back">← Back to Dashboard</a>
+
+    <div class="header">
+        <h1>Discover Startups</h1>
+        <p>Find Indian startups that match your skills and career interests.</p>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput"
+               placeholder="Search startups...">
+
+        <select id="industryFilter">
+            <option value="">All Industries</option>
+            {% for industry in industries %}
+                <option value="{{ industry }}">{{ industry }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="startup-grid" id="startupGrid">
+
+        {% for startup in startups %}
+
+        <div class="startup-card"
+             data-name="{{ startup.company_name|lower }}"
+             data-industry="{{ startup.industry|lower }}">
+
+            <h2>{{ startup.company_name }}</h2>
+
+            <span class="tag">{{ startup.industry }}</span>
+
+            <p>📍 {{ startup.location }}</p>
+
+            <p><strong>Founder:</strong> {{ startup.founder_name }}</p>
+
+            <p><strong>Role:</strong> {{ startup.founder_role }}</p>
+
+            <a href="{{ startup.website }}" target="_blank">
+                Visit Website →
+            </a>
+
+        </div>
+
+        {% else %}
+
+        <p>No startups found.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const industryFilter = document.getElementById("industryFilter");
+    const cards = document.querySelectorAll(".startup-card");
+
+    function filterStartups() {
+        const search = searchInput.value.toLowerCase();
+        const industry = industryFilter.value.toLowerCase();
+
+        cards.forEach(card => {
+            const name = card.dataset.name;
+            const cardIndustry = card.dataset.industry;
+
+            const matchesSearch = name.includes(search);
+            const matchesIndustry =
+                industry === "" || cardIndustry === industry;
+
+            card.style.display =
+                matchesSearch && matchesIndustry ? "block" : "none";
+        });
+    }
+
+    searchInput.addEventListener("input", filterStartups);
+    industryFilter.addEventListener("change", filterStartups);
+</script>
+
+</body>
+</html>

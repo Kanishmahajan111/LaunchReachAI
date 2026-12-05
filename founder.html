@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Founder Profiles | LaunchReach AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f5f0;
+            color: #493a2e;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #795638;
+            text-decoration: none;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #887d72;
+            margin-bottom: 30px;
+        }
+
+        .founder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .founder-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #e8e1d8;
+        }
+
+        .avatar {
+            width: 55px;
+            height: 55px;
+            background: #eee5da;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        h2 {
+            margin-bottom: 8px;
+        }
+
+        .role {
+            color: #795638;
+            margin-bottom: 18px;
+        }
+                p {
+            margin: 12px 0;
+            color: #75695e;
+            font-size: 14px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #eee5da;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .website {
+            display: inline-block;
+            margin-top: 18px;
+            color: #795638;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/" class="back">← Back to Dashboard</a>
+
+    <h1>Founder Profiles</h1>
+    <p class="subtitle">Explore founders of Indian startups.</p>
+
+    <div class="founder-grid">
+
+        {% for founder in founders %}
+
+        <div class="founder-card">
+
+            <div class="avatar">👤</div>
+
+            <h2>{{ founder.founder_name }}</h2>
+
+            <div class="role">{{ founder.founder_role }}</div>
+
+            <p><strong>Company:</strong> {{ founder.company_name }}</p>
+
+            <p><strong>Industry:</strong> {{ founder.industry }}</p>
+
+            <p><strong>Location:</strong> {{ founder.location }}</p>
+
+            <p><strong>Email:</strong>
+                {{ founder.founder_email or "Not publicly available" }}
+            </p>
+
+            <span class="status">
+                {{ founder.email_status or "Not verified" }}
+            </span>
+
+            <br>
+
+            <a class="website"
+               href="{{ founder.website }}"
+               target="_blank">
+                Visit Company →
+            </a>
+
+        </div>
+
+        {% else %}
+
+        <p>No founder profiles available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

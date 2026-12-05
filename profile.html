@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | LaunchReach AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f5f0;
+            color: #493a2e;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #795638;
+            text-decoration: none;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #887d72;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #e8e1d8;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="file"] {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd2c5;
+            border-radius: 8px;
+            background: white;
+        }
+
+        button {
+            background: #795638;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #60432d;
+        }
+
+        .info {
+            color: #887d72;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+            </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/" class="back">← Back to Dashboard</a>
+
+    <h1>My Professional Profile</h1>
+
+    <p class="subtitle">
+        Upload your resume to discover relevant startup opportunities.
+    </p>
+
+    <div class="card">
+
+        <h2>Personal Information</h2>
+
+        <form action="/upload-resume" method="POST"
+              enctype="multipart/form-data">
+
+            <label>Your Name</label>
+            <input type="text" name="name"
+                   value="Kanish Mahajan" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label>Upload Resume (PDF)</label>
+            <input type="file" name="resume"
+                   accept=".pdf" required>
+
+            <p class="info">
+                Upload your resume in PDF format.
+            </p>
+
+            <button type="submit">Upload & Analyze Resume</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

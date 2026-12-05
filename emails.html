@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Studio | LaunchReach AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f5f0;
+            color: #493a2e;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #795638;
+            text-decoration: none;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #887d72;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #e8e1d8;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        select, input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd2c5;
+            border-radius: 8px;
+            font-size: 15px;
+            background: #fff;
+        }
+
+        textarea {
+            min-height: 260px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        button {
+            background: #795638;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #60432d;
+        }
+
+        .secondary {
+            background: #eee5da;
+            color: #493a2e;
+            margin-left: 10px;
+        }
+
+        .secondary:hover {
+            background: #dfd1c1;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <a href="/" class="back">← Back to Dashboard</a>
+
+    <h1>Email Studio</h1>
+    <p class="subtitle">
+        Create personalized cold emails for startup founders.
+    </p>
+
+    <div class="card">
+
+        <h2>Select Founder</h2>
+
+        <label for="founder">Choose a founder</label>
+
+        <select id="founder">
+            {% for founder in founders %}
+            <option value="{{ founder.id }}"
+                data-name="{{ founder.founder_name }}"
+                data-company="{{ founder.company_name }}"
+                data-industry="{{ founder.industry }}">
+                {{ founder.founder_name }} - {{ founder.company_name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label for="subject">Email Subject</label>
+        <input type="text" id="subject"
+               value="Exploring opportunities at your company">
+
+        <label for="email">Generated Email</label>
+
+        <textarea id="email" placeholder="Your personalized email will appear here..."></textarea>
+                <button onclick="generateEmail()">Generate Email</button>
+        <button class="secondary" onclick="copyEmail()">Copy Email</button>
+
+    </div>
+
+</div>
+
+<script>
+
+async function generateEmail() {
+
+    const dropdown = document.getElementById("founder");
+    const selected = dropdown.options[dropdown.selectedIndex];
+
+    if (!selected || !selected.value) {
+        alert("Please select a founder.");
+        return;
+    }
+
+    const name = selected.dataset.name;
+    const company = selected.dataset.company;
+    const industry = selected.dataset.industry;
+
+    const subject = "Internship Opportunity at " + company;
+
+    const message = `Hi ${name},
+
+I hope you are doing well.
+
+I came across ${company} and found your work in the ${industry} space interesting.
+
+I am a final-year B.Tech Computer Engineering student with skills in Python, SQL, AI/ML, and full-stack development. I have worked on projects involving machine learning and AI-powered applications.
+
+I would love to explore any internship or entry-level opportunities at ${company} where I can contribute and learn from your team.
+
+I would be happy to share my resume for your consideration.
+
+Thank you for your time.
+
+Best regards,
+Kanish Mahajan`;
+
+    document.getElementById("subject").value = subject;
+    document.getElementById("email").value = message;
+
+    try {
+
+        const response = await fetch("/track-email", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                founder_name: name,
+                company_name: company,
+                email_subject: subject,
+                status: "Generated"
+            })
+        });
+
+        if (response.ok) {
+            console.log("Email tracking saved!");
+        } else {
+            console.error("Tracking could not be saved.");
+        }
+
+    } catch (error) {
+        console.error("Tracking error:", error);
+    }
+}
+
+function copyEmail() {
+
+    const email = document.getElementById("email");
+
+    if (!email.value.trim()) {
+        alert("Please generate an email first.");
+        return;
+    }
+
+    navigator.clipboard.writeText(
+        "Subject: " + document.getElementById("subject").value +
+        "\n\n" + email.value
+    );
+
+    alert("Email copied successfully!");
+}
+
+</script>
+</body>
+</html>
